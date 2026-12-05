@@ -1,0 +1,6 @@
+{
+  "name": "AXIS – Career & Placement Readiness Coach",
+  "description": "Assess. eXplore. Improve. Succeed. An AI-powered career discovery, skill-gap analysis, SkillProof assessment, learning roadmap, and mock interview platform for college students.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
