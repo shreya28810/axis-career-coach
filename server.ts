@@ -51,6 +51,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const app = express();
+export default app;
 app.use(express.json({ limit: '1mb' }));
 
 const upload = multer({
@@ -2105,7 +2106,7 @@ app.post(
 
 // ---------- VITE / STATIC FRONTEND SERVING ----------
 async function startServer() {
-  const PORT = 3000;
+  const PORT = Number(process.env.PORT) || 3000;
   const isProd = process.env.NODE_ENV === 'production';
 
   // Attempt initial DB connection non-blockingly so server always starts
@@ -2192,4 +2193,6 @@ export class ErrorOverlay extends HTMLElement {}
   });
 }
 
-startServer();
+if (process.env.VERCEL !== '1') {
+  startServer();
+}
